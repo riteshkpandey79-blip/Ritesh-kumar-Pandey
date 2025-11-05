@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritesh Kumar Pandey - Trader &amp; Risk Analyst</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: rgba(19, 52, 59, 1);
+            --color-text-secondary: rgba(98, 108, 113, 1);
+            --color-primary: rgba(33, 128, 141, 1);
+            --color-primary-hover: rgba(29, 116, 128, 1);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: 'Georgia', 'Times New Roman', serif;
+            --font-family-accent: 'Courier New', monospace;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-bg-1: rgba(29, 78, 216, 0.15);
+                --color-bg-2: rgba(180, 83, 9, 0.15);
+                --color-bg-3: rgba(21, 128, 61, 0.15);
+                --color-background: rgba(31, 33, 33, 1);
+                --color-surface: rgba(38, 40, 40, 1);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: rgba(50, 184, 198, 1);
+                --color-primary-hover: rgba(45, 166, 178, 1);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+
+        header {
+            text-align: center;
+            padding: var(--space-32) 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-32);
+        }
+
+        .hero-title {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            margin-bottom: var(--space-12);
+            font-family: var(--font-family-base);
+            letter-spacing: 0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+            font-family: var(--font-family-accent);
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-bottom: var(--space-32);
+        }
+
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--color-primary);
+            display: inline-block;
+            font-family: var(--font-family-base);
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn--sm {
+            padding: var(--space-8) var(--space-12);
+            font-size: var(--font-size-sm);
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: var(--space-8) var(--space-12);
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+        }
+
+        .form-control:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-16);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .about-text {
+            font-size: var(--font-size-base);
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: var(--space-12);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-20);
+        }
+
+        .expertise-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .expertise-card.crypto {
+            background: linear-gradient(135deg, var(--color-bg-1), var(--color-surface));
+        }
+
+        .expertise-card.stocks {
+            background: linear-gradient(135deg, var(--color-bg-2), var(--color-surface));
+        }
+
+        .expertise-card.analysis {
+            background: linear-gradient(135deg, var(--color-bg-3), var(--color-surface));
+        }
+
+        .expertise-icon {
+            font-size: 36px;
+            margin-bottom: var(--space-12);
+        }
+
+        .expertise-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: var(--space-8);
+        }
+
+        .expertise-desc {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .qualities-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .quality-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-12);
+            margin-bottom: var(--space-8);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            transition: all 0.3s ease;
+        }
+
+        .quality-item:hover {
+            background-color: var(--color-bg-1);
+            border-color: var(--color-primary);
+        }
+
+        .quality-icon {
+            font-size: 24px;
+            margin-right: var(--space-12);
+            color: var(--color-primary);
+        }
+
+        .quality-text {
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+        }
+
+        footer {
+            text-align: center;
+            padding: var(--space-32) 0;
+            margin-top: var(--space-32);
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .highlight {
+            color: var(--color-primary);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: var(--font-size-3xl);
+            }
+
+            .hero-subtitle {
+                font-size: var(--font-size-lg);
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="hero-title">Ritesh Kumar Pandey</h1>
+            <p class="hero-subtitle">Trader | Risk Analyst | Market Observer</p>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="card">
+                <p class="about-text">
+                    Welcome! I'm <span class="highlight">Ritesh Kumar Pandey</span>, a passionate trader and market analyst with a deep understanding of both <span class="highlight">cryptocurrency</span> and <span class="highlight">stock markets</span>. 
+                </p>
+                <p class="about-text">
+                    I thrive on calculated risks and believe that success in trading comes from combining thorough market observation with intellectual analysis. My approach is built on understanding market psychology, technical patterns, and fundamental analysis to make informed decisions.
+                </p>
+                <p class="about-text">
+                    With a keen eye for market trends and a data-driven mindset, I continuously analyze market movements to identify opportunities and manage risks effectively.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card crypto">
+                    <div class="expertise-icon">₿</div>
+                    <h3 class="expertise-title">Cryptocurrency Trading</h3>
+                    <p class="expertise-desc">
+                        Deep knowledge of crypto markets, blockchain technology, and digital asset trading strategies across multiple exchanges.
+                    </p>
+                </div>
+                <div class="expertise-card stocks">
+                    <div class="expertise-icon">📈</div>
+                    <h3 class="expertise-title">Stock Market Analysis</h3>
+                    <p class="expertise-desc">
+                        Comprehensive understanding of equity markets, technical analysis, and fundamental valuation of shares.
+                    </p>
+                </div>
+                <div class="expertise-card analysis">
+                    <div class="expertise-icon">🎯</div>
+                    <h3 class="expertise-title">Risk Management</h3>
+                    <p class="expertise-desc">
+                        Strategic risk assessment and calculated decision-making to maximize returns while managing exposure.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Key Qualities</h2>
+            <ul class="qualities-list">
+                <li class="quality-item">
+                    <span class="quality-icon">⚡</span>
+                    <span class="quality-text"><strong>Risk Taker:</strong> Calculated risks based on thorough analysis and market understanding</span>
+                </li>
+                <li class="quality-item">
+                    <span class="quality-icon">🧠</span>
+                    <span class="quality-text"><strong>Intellectual Analyst:</strong> Data-driven decision making with logical reasoning</span>
+                </li>
+                <li class="quality-item">
+                    <span class="quality-icon">👁️</span>
+                    <span class="quality-text"><strong>Keen Observer:</strong> Sharp attention to market patterns and behavioral trends</span>
+                </li>
+                <li class="quality-item">
+                    <span class="quality-icon">💡</span>
+                    <span class="quality-text"><strong>Problem Solver:</strong> Analytical approach to complex market scenarios</span>
+                </li>
+                <li class="quality-item">
+                    <span class="quality-icon">📊</span>
+                    <span class="quality-text"><strong>Market Expert:</strong> Comprehensive knowledge across crypto and traditional markets</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Brain Games</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card crypto">
+                    <div class="expertise-icon">🧩</div>
+                    <h3 class="expertise-title">Pattern Recognition</h3>
+                    <div id="pattern-game">
+                        <p class="expertise-desc" style="margin-bottom: 12px;">Remember the sequence:</p>
+                        <div id="pattern-display" style="display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; min-height: 40px;"></div>
+                        <button class="btn btn--primary btn--sm" onclick="startPatternGame()">Start Game</button>
+                        <div id="pattern-input" style="display: none; margin-top: 12px;">
+                            <input type="text" id="pattern-answer" class="form-control" placeholder="Enter sequence (e.g., 1234)" style="margin-bottom: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="checkPattern()">Submit</button>
+                        </div>
+                        <p id="pattern-result" style="margin-top: 8px; font-weight: 600;"></p>
+                    </div>
+                </div>
+                <div class="expertise-card stocks">
+                    <div class="expertise-icon">🎲</div>
+                    <h3 class="expertise-title">Quick Math</h3>
+                    <div id="math-game">
+                        <p class="expertise-desc" style="margin-bottom: 12px;">Solve within 10 seconds:</p>
+                        <p id="math-question" style="font-size: 20px; font-weight: 600; margin-bottom: 12px; min-height: 30px;"></p>
+                        <button class="btn btn--primary btn--sm" onclick="startMathGame()">New Problem</button>
+                        <div id="math-input" style="display: none; margin-top: 12px;">
+                            <input type="number" id="math-answer" class="form-control" placeholder="Your answer" style="margin-bottom: 8px;">
+                            <button class="btn btn--primary btn--sm" onclick="checkMath()">Submit</button>
+                        </div>
+                        <p id="math-result" style="margin-top: 8px; font-weight: 600;"></p>
+                        <p id="math-timer" style="margin-top: 8px; color: var(--color-primary);"></p>
+                    </div>
+                </div>
+                <div class="expertise-card analysis">
+                    <div class="expertise-icon">🎯</div>
+                    <h3 class="expertise-title">Market Memory</h3>
+                    <div id="memory-game">
+                        <p class="expertise-desc" style="margin-bottom: 12px;">Flip cards to match pairs:</p>
+                        <div id="memory-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;"></div>
+                        <button class="btn btn--primary btn--sm" onclick="startMemoryGame()">New Game</button>
+                        <p id="memory-score" style="margin-top: 8px; font-weight: 600;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Ritesh Kumar Pandey. All rights reserved.</p>
+            <p>Navigating markets with intelligence and precision.</p>
+        </footer>
+
+        <script>
+            // Pattern Recognition Game
+            let currentPattern = [];
+            function startPatternGame() {
+                currentPattern = [];
+                for (let i = 0; i < 5; i++) {
+                    currentPattern.push(Math.floor(Math.random() * 9) + 1);
+                }
+                const display = document.getElementById('pattern-display');
+                display.innerHTML = currentPattern.map(n => `<span style="background: var(--color-primary); color: white; padding: 8px 16px; border-radius: 4px; font-weight: 600;">${n}</span>`).join('');
+                document.getElementById('pattern-result').textContent = '';
+                document.getElementById('pattern-answer').value = '';
+                document.getElementById('pattern-input').style.display = 'none';
+                
+                setTimeout(() => {
+                    display.innerHTML = '<span style="color: var(--color-text-secondary);">Now enter the sequence!</span>';
+                    document.getElementById('pattern-input').style.display = 'block';
+                }, 3000);
+            }
+
+            function checkPattern() {
+                const answer = document.getElementById('pattern-answer').value;
+                const correct = currentPattern.join('');
+                const result = document.getElementById('pattern-result');
+                if (answer === correct) {
+                    result.textContent = '✓ Excellent memory!';
+                    result.style.color = 'var(--color-primary)';
+                } else {
+                    result.textContent = `✗ Wrong! Correct: ${correct}`;
+                    result.style.color = 'var(--color-error)';
+                }
+            }
+
+            // Quick Math Game
+            let mathAnswer = 0;
+            let mathTimer = null;
+            let mathTimeLeft = 10;
+
+            function startMathGame() {
+                clearInterval(mathTimer);
+                const num1 = Math.floor(Math.random() * 50) + 10;
+                const num2 = Math.floor(Math.random() * 50) + 10;
+                const ops = ['+', '-', '*'];
+                const op = ops[Math.floor(Math.random() * ops.length)];
+                
+                document.getElementById('math-question').textContent = `${num1} ${op} ${num2} = ?`;
+                
+                if (op === '+') mathAnswer = num1 + num2;
+                else if (op === '-') mathAnswer = num1 - num2;
+                else mathAnswer = num1 * num2;
+                
+                document.getElementById('math-result').textContent = '';
+                document.getElementById('math-answer').value = '';
+                document.getElementById('math-input').style.display = 'block';
+                
+                mathTimeLeft = 10;
+                document.getElementById('math-timer').textContent = `Time: ${mathTimeLeft}s`;
+                
+                mathTimer = setInterval(() => {
+                    mathTimeLeft--;
+                    document.getElementById('math-timer').textContent = `Time: ${mathTimeLeft}s`;
+                    if (mathTimeLeft <= 0) {
+                        clearInterval(mathTimer);
+                        document.getElementById('math-result').textContent = '⏱ Time\'s up!';
+                        document.getElementById('math-result').style.color = 'var(--color-error)';
+                        document.getElementById('math-input').style.display = 'none';
+                    }
+                }, 1000);
+            }
+
+            function checkMath() {
+                clearInterval(mathTimer);
+                const answer = parseInt(document.getElementById('math-answer').value);
+                const result = document.getElementById('math-result');
+                if (answer === mathAnswer) {
+                    result.textContent = '✓ Correct! Well done!';
+                    result.style.color = 'var(--color-primary)';
+                } else {
+                    result.textContent = `✗ Wrong! Answer: ${mathAnswer}`;
+                    result.style.color = 'var(--color-error)';
+                }
+                document.getElementById('math-input').style.display = 'none';
+            }
+
+            // Memory Card Game
+            const symbols = ['₿', '📈', '💰', '💎', '🎯', '⚡', '🔥', '🚀'];
+            let memoryCards = [];
+            let flippedCards = [];
+            let matchedPairs = 0;
+
+            function startMemoryGame() {
+                matchedPairs = 0;
+                flippedCards = [];
+                memoryCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+                
+                const grid = document.getElementById('memory-grid');
+                grid.innerHTML = memoryCards.map((symbol, index) => 
+                    `<div class="memory-card" data-index="${index}" onclick="flipCard(${index})" style="background: var(--color-primary); color: white; padding: 20px; border-radius: 8px; font-size: 24px; cursor: pointer; text-align: center; user-select: none;">?</div>`
+                ).join('');
+                
+                document.getElementById('memory-score').textContent = 'Matches: 0/8';
+            }
+
+            function flipCard(index) {
+                if (flippedCards.length === 2 || flippedCards.includes(index)) return;
+                
+                const cards = document.querySelectorAll('.memory-card');
+                cards[index].textContent = memoryCards[index];
+                flippedCards.push(index);
+                
+                if (flippedCards.length === 2) {
+                    setTimeout(() => {
+                        const [first, second] = flippedCards;
+                        if (memoryCards[first] === memoryCards[second]) {
+                            cards[first].style.background = 'var(--color-bg-3)';
+                            cards[second].style.background = 'var(--color-bg-3)';
+                            cards[first].style.cursor = 'default';
+                            cards[second].style.cursor = 'default';
+                            matchedPairs++;
+                            document.getElementById('memory-score').textContent = `Matches: ${matchedPairs}/8`;
+                            if (matchedPairs === 8) {
+                                document.getElementById('memory-score').textContent = '🎉 You Won!';
+                            }
+                        } else {
+                            cards[first].textContent = '?';
+                            cards[second].textContent = '?';
+                        }
+                        flippedCards = [];
+                    }, 800);
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>
